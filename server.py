@@ -1,9 +1,14 @@
+import os
+import random
+from pathlib import Path
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-import random
-from typing import List
+
+BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="LogiFlow AI API Engine",
@@ -31,8 +36,8 @@ class ShipmentCreate(BaseModel):
     carrier: str
     priority: str
 
-@app.get("/")
-def home():
+@app.get("/api/health")
+def health():
     return {"status": "online", "language": "Python 3", "framework": "FastAPI"}
 
 @app.get("/api/shipments")
@@ -79,7 +84,8 @@ def get_demand_forecast():
         "confidence_interval": "95%"
     }
 
+app.mount("/", StaticFiles(directory=BASE_DIR, html=True), name="static")
+
 if __name__ == "__main__":
-    import os
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run(app, host="0.0.0.0", port=port)
