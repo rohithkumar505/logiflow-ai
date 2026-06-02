@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LogiFlow AI - Advanced Logistics & Supply Chain Live Analysis Dashboard with Voice Commands.">
+  <title>LogiFlow AI | Supply Chain Live Intelligence</title>
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glowing Blobs -->
+  <div class="glow-blob blob-1"></div>
+  <div class="glow-blob blob-2"></div>
+  <div class="glow-blob blob-3"></div>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i data-lucide="package-check" class="brand-icon"></i>
+        </div>
+        <div>
+          <h2>LogiFlow <span class="accent-text">AI</span></h2>
+          <span class="sub-brand">Next-Gen Supply Chain</span>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-shipments">
+          <i data-lucide="truck"></i>
+          <span>Shipments</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-inventory">
+          <i data-lucide="package"></i>
+          <span>Inventory AI</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-analytics">
+          <i data-lucide="line-chart"></i>
+          <span>Analytics</span>
+        </a>
+      </nav>
+      <!-- Connection Status Card -->
+      <div class="status-card">
+        <div class="status-indicator-container">
+          <span class="status-dot pulsing"></span>
+          <span class="status-text">Backend Connected</span>
+        </div>
+        <p class="status-desc">Python optimization algorithms & prediction systems active.</p>
+      </div>
+      <!-- Quick Tips & Voice Help -->
+      <div class="voice-help-card">
+        <div class="card-header">
+          <i data-lucide="help-circle" class="help-icon"></i>
+          <h4>Voice Commands</h4>
+        </div>
+        <ul class="voice-cmd-list">
+          <li><code>"Show alerts"</code></li>
+          <li><code>"Search shipment NY-103"</code></li>
+          <li><code>"Read status of TX-204"</code></li>
+          <li><code>"Optimize routes"</code></li>
+          <li><code>"Show all shipments"</code></li>
+        </ul>
+      </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header / Bar -->
+      <header class="top-header">
+        <div class="search-bar-container">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="global-search" placeholder="Search shipments, destinations, status...">
+        </div>
+        <div class="header-actions">
+          
+          <!-- AI Voice Widget -->
+          <div class="voice-widget" id="voice-widget">
+            <button class="voice-btn" id="voice-btn" title="Click to speak (Shortcut: Spacebar)">
+              <i data-lucide="mic" class="mic-icon"></i>
+              <div class="pulse-ring"></div>
+            </button>
+            <div class="voice-speech-bubble" id="speech-bubble">
+              <span id="speech-text">Click mic or hold Spacebar to command...</span>
+              <div class="voice-waves" id="voice-waves">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <!-- Quick Action Add Button -->
+          <button class="btn btn-primary" id="btn-add-shipment">
+            <i data-lucide="plus"></i>
+            <span>Add Shipment</span>
+          </button>
+        </div>
+      </header>
+      <!-- Dashboard View (Visible by Default) -->
+      <section class="content-section" id="section-dashboard">
+        
+        <!-- KPI Metrics Grid -->
+        <div class="kpi-grid">
+          
+          <div class="kpi-card" id="kpi-active-shipments">
+            <div class="kpi-icon-wrapper blue">
+              <i data-lucide="navigation"></i>
+            </div>
+            <div class="kpi-details">
+              <h3>Active Shipments</h3>
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="val-active-shipments">142</span>
+                <span class="trend up"><i data-lucide="trending-up"></i> +8.2%</span>
+              </div>
+              <p class="kpi-footer">In transit globally</p>
+            </div>
+          </div>
+          <div class="kpi-card" id="kpi-on-time">
+            <div class="kpi-icon-wrapper green">
+              <i data-lucide="clock"></i>
+            </div>
+            <div class="kpi-details">
+              <h3>On-Time Delivery Rate</h3>
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="val-on-time">94.8%</span>
+                <span class="trend up"><i data-lucide="trending-up"></i> +1.5%</span>
+              </div>
+              <p class="kpi-footer">Avg. transit duration 1.8 days</p>
+            </div>
+          </div>
+          <div class="kpi-card" id="kpi-co2">
+            <div class="kpi-icon-wrapper emerald">
+              <i data-lucide="leaf"></i>
+            </div>
+            <div class="kpi-details">
+              <h3>CO2 Carbon Efficiency</h3>
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="val-co2">86.2</span>
+                <span class="trend down"><i data-lucide="trending-down"></i> -4.8% CO2</span>
+              </div>
+              <p class="kpi-footer">AI routing savings</p>
+            </div>
+          </div>
+          <div class="kpi-card error-glow" id="kpi-delayed">
+            <div class="kpi-icon-wrapper red">
+              <i data-lucide="alert-triangle"></i>
+            </div>
+            <div class="kpi-details">
+              <h3>System Alerts & Delays</h3>
+              <div class="kpi-value-container">
+                <span class="kpi-value warning-text" id="val-alerts">3</span>
+                <span class="trend-warn">Requires Attention</span>
+              </div>
+              <p class="kpi-footer">Weather & traffic disruptions</p>
+            </div>
+          </div>
+        </div>
+        <!-- Middle Row: Interactive Map & Live Feed -->
+        <div class="dashboard-grid-two-cols">
+          
+          <!-- Live Interactive Map Mock / SVG Visualization -->
+          <div class="grid-card map-card">
+            <div class="card-header">
+              <div class="title-with-subtitle">
+                <h3>Live Supply Chain Routing Map</h3>
+                <p>Real-time fleet tracking & route optimization path overlay</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-optimize-routes">
+                  <i data-lucide="route"></i>
+                  <span>Optimize Routes</span>
+                </button>
+              </div>
+            </div>
+            <div class="map-visualization-container">
+              <svg id="live-routing-map" viewBox="0 0 800 400" width="100%" height="100%">
+                <defs>
+                  <radialGradient id="glowGrad" r="50%" cx="50%" cy="50%">
+                    <stop offset="0%" stop-color="var(--accent-glow)" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="var(--accent-glow)" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                    <feMerge>
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+                  <path d="M 0,50 L 800,50 M 0,100 L 800,100 M 0,150 L 800,150 M 0,200 L 800,200 M 0,250 L 800,250 M 0,300 L 800,300 M 0,350 L 800,350" />
+                  <path d="M 100,0 L 100,400 M 200,0 L 200,400 M 300,0 L 300,400 M 400,0 L 400,400 M 500,0 L 500,400 M 600,0 L 600,400 M 700,0 L 700,400" />
+                </g>
+                <path d="M 100,150 Q 200,100 350,180 T 600,120 T 750,250" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4" stroke-dasharray="8 4"/>
+                <path d="M 50,220 Q 250,300 450,250 T 700,350" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4" stroke-dasharray="8 4"/>
+                <!-- Active Shipment Paths -->
+                <g id="map-paths">
+                  <path id="path-ny-la" d="M 680,150 Q 400,220 150,250" fill="none" stroke="var(--primary-glow)" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                  <path id="path-tx-chi" d="M 420,320 Q 450,220 520,130" fill="none" stroke="var(--accent-glow)" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                  <path id="path-sea-mia" d="M 110,80 Q 380,240 700,340" fill="none" stroke="var(--success-color)" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+                </g>
+                <!-- Dynamic/Optimized Route Path (Dashed overlay highlighted on command) -->
+                <path id="optimized-route-overlay" d="M 680,150 L 520,130 L 420,320 L 150,250" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="10 6" opacity="0" stroke-linecap="round">
+                  <animate attributeName="stroke-dashoffset" values="100;0" dur="5s" repeatCount="indefinite" />
+                </path>
+                <!-- Cities / Hub Nodes -->
+                <g id="map-nodes">
+                  <circle cx="110" cy="80" r="6" fill="#10b981" filter="url(#glow)"/>
+                  <text x="110" y="68" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle" font-family="'Space Grotesk', sans-serif">Seattle (HUB-1)</text>
+                  <circle cx="150" cy="250" r="7" fill="var(--primary-color)" filter="url(#glow)"/>
+                  <text x="150" y="270" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle" font-family="'Space Grotesk', sans-serif">Los Angeles (HUB-2)</text>
+                  <circle cx="520" cy="130" r="6" fill="var(--success-color)" filter="url(#glow)"/>
+                  <text x="520" y="118" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle" font-family="'Space Grotesk', sans-serif">Chicago (HUB-3)</text>
+                  <circle cx="420" cy="320" r="6" fill="var(--primary-color)" filter="url(#glow)"/>
+                  <text x="420" y="340" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle" font-family="'Space Grotesk', sans-serif">Houston (HUB-4)</text>
+                  <circle cx="680" cy="150" r="7" fill="var(--accent-color)" filter="url(#glow)"/>
+                  <text x="680" y="138" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle" font-family="'Space Grotesk', sans-serif">New York (HUB-5)</text>
+                  <circle cx="700" cy="340" r="6" fill="#10b981" filter="url(#glow)"/>
+                  <text x="700" y="328" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle" font-family="'Space Grotesk', sans-serif">Miami (HUB-6)</text>
+                </g>
+                <!-- Moving Trucks -->
+                <g id="map-shipments">
+                  <g class="truck-marker" id="truck-ny-la">
+                    <circle cx="460" cy="198" r="8" fill="#f59e0b" filter="url(#glow)"/>
+                    <circle cx="460" cy="198" r="14" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5">
+                      <animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <text x="460" y="185" fill="#f59e0b" font-weight="bold" font-size="9" text-anchor="middle">NY-103</text>
+                  </g>
+                  
+                  <g class="truck-marker" id="truck-sea-mia">
+                    <circle cx="340" cy="180" r="8" fill="#10b981" filter="url(#glow)"/>
+                    <text x="340" y="167" fill="#10b981" font-weight="bold" font-size="9" text-anchor="middle">SEA-402</text>
+                  </g>
+                  <g class="truck-marker" id="truck-tx-chi">
+                    <circle cx="445" cy="245" r="9" fill="var(--danger-color)" filter="url(#glow)">
+                      <animate attributeName="fill" values="#ef4444;#7f1d1d;#ef4444" dur="1s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="445" cy="245" r="16" fill="none" stroke="var(--danger-color)" stroke-width="1.5" opacity="0.6">
+                      <animate attributeName="r" values="9;20;9" dur="1.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <text x="445" y="228" fill="var(--danger-color)" font-weight="bold" font-size="10" text-anchor="middle">TX-204</text>
+                  </g>
+                </g>
+              </svg>
+              
+              <div class="map-overlay-info">
+                <i data-lucide="info"></i>
+                <span>Delayed vehicle <strong>TX-204</strong> stalled due to storm front outside St. Louis.</span>
+              </div>
+            </div>
+          </div>
+          <!-- Live Analysis Alerts & Charts -->
+          <div class="grid-card stats-overview-card">
+            <div class="card-header">
+              <h3>Live Operations Center</h3>
+            </div>
+            
+            <div class="chart-wrapper">
+              <canvas id="liveOperationsChart"></canvas>
+            </div>
+            <div class="operational-list">
+              <div class="op-item">
+                <div class="op-desc">
+                  <span class="op-label">Fuel Efficiency Index</span>
+                  <span class="op-value">8.4 gal/mile</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-bar green" style="width: 82%"></div>
+                </div>
+              </div>
+              <div class="op-item">
+                <div class="op-desc">
+                  <span class="op-label">Warehouse Capacity Load</span>
+                  <span class="op-value">79% / Max</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-bar orange" style="width: 79%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Active Shipments Table -->
+        <div class="grid-card shipments-table-card">
+          <div class="card-header flex-header">
+            <div>
+              <h3>Active Logistics Shipments</h3>
+              <p>Real-time delivery progress, sensor data feeds, and ETA projections</p>
+            </div>
+            <div class="table-filters">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="transit">In Transit</button>
+              <button class="filter-tab" data-filter="delayed">Delayed</button>
+              <button class="filter-tab" data-filter="delivered">Delivered</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="shipments-table" id="shipments-table-body">
+              <thead>
+                <tr>
+                  <th>Tracking ID</th>
+                  <th>Origin</th>
+                  <th>Destination</th>
+                  <th>Carrier</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>ETA Progress</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- Inventory AI View -->
+      <section class="content-section hidden" id="section-inventory">
+        <div class="dashboard-grid-two-cols">
+          <div class="grid-card">
+            <div class="card-header">
+              <h3>AI-Driven Demand Forecasting</h3>
+              <p>Predictive inventory level restock targets based on seasonal logistics data</p>
+            </div>
+            <div class="chart-wrapper font-adjust">
+              <canvas id="inventoryForecastChart"></canvas>
+            </div>
+          </div>
+          <div class="grid-card">
+            <div class="card-header">
+              <h3>Restock Recommendations</h3>
+            </div>
+            <div class="inventory-alerts-list" id="inventory-alerts">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Shipments List View -->
+      <section class="content-section hidden" id="section-shipments-full">
+        <div class="grid-card">
+          <div class="card-header">
+            <h3>Detailed Shipment Manifest</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="shipments-table" id="expanded-shipments-table">
+              <thead>
+                <tr>
+                  <th>Tracking ID</th>
+                  <th>Origin</th>
+                  <th>Destination</th>
+                  <th>Carrier</th>
+                  <th>Temp Gauge</th>
+                  <th>Humidity</th>
+                  <th>Battery</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="expanded-shipments-body">
+                <!-- Populated dynamically by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Add Shipment Modal -->
+  <div class="modal-overlay" id="add-shipment-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create New Shipment</h3>
+        <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="add-shipment-form">
+        <div class="form-group">
+          <label for="new-shipment-id">Tracking ID</label>
+          <input type="text" id="new-shipment-id" required placeholder="e.g. TX-209">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-shipment-origin">Origin Hub</label>
+            <select id="new-shipment-origin" required>
+              <option value="New York">New York (HUB-5)</option>
+              <option value="Chicago">Chicago (HUB-3)</option>
+              <option value="Seattle">Seattle (HUB-1)</option>
+              <option value="Houston">Houston (HUB-4)</option>
+              <option value="Los Angeles">Los Angeles (HUB-2)</option>
+              <option value="Miami">Miami (HUB-6)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-shipment-dest">Destination Hub</label>
+            <select id="new-shipment-dest" required>
+              <option value="Los Angeles">Los Angeles (HUB-2)</option>
+              <option value="New York">New York (HUB-5)</option>
+              <option value="Chicago">Chicago (HUB-3)</option>
+              <option value="Seattle">Seattle (HUB-1)</option>
+              <option value="Houston">Houston (HUB-4)</option>
+              <option value="Miami">Miami (HUB-6)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-shipment-carrier">Carrier</label>
+            <input type="text" id="new-shipment-carrier" required placeholder="FedEx / DHL / LogiFlow Express">
+          </div>
+          <div class="form-group">
+            <label for="new-shipment-priority">Priority</label>
+            <select id="new-shipment-priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-shipment">Cancel</button>
+          <button type="submit" class="btn btn-primary">Dispatch Shipment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
